@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace · Sequora</title>
+  <meta name="theme-color" content="#275e60">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InterDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css?v=20261209-login2">
+  <script type="module" src="assets/js/app.js?v=20261209-login2"></script>
+</head>
+<body class="app-body">
+  <header class="app-header">
+    <div class="app-header-left">
+      <a class="brand" href="./" aria-label="Sequora home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="3.2" rx="1.6" fill="#275E60"/><rect x="2" y="10.4" width="11" height="3.2" rx="1.6" fill="#275E60"/><rect x="15" y="10.4" width="7" height="3.2" rx="1.6" fill="#B47743"/><rect x="2" y="16.8" width="16" height="3.2" rx="1.6" fill="#275E60" fill-opacity=".55"/></svg>
+        <span class="brand-name">Sequora</span>
+      </a>
+      <span class="app-section">Workspace</span>
+    </div>
+    <div class="app-header-right" data-account hidden>
+      <div class="balance" data-balance>
+        <span class="balance-text"><b data-balance-amount>$0.00</b> left</span>
+        <span class="meter" aria-hidden="true"><span class="meter-fill" data-balance-fill></span></span>
+      </div>
+      <a class="btn btn-quiet" href="admin" data-admin-link hidden>Admin</a>
+      <span class="account-email" data-account-email></span>
+      <button class="btn btn-quiet" type="button" data-signout>Sign out</button>
+    </div>
+  </header>
+
+  <div class="app-signin" data-signin-view hidden>
+    <div class="tech-box">
+      <div class="tech-title">Sign in to the Sequora workspace</div>
+      <div class="tech-body" data-signin></div>
+    </div>
+    <p class="form-note">Each verified email receives a <span data-allowance>$5</span> analysis balance. <a href="./">About Sequora</a></p>
+  </div>
+
+  <div class="app-shell" data-shell hidden>
+    <aside class="history" aria-label="Your analyses">
+      <a class="btn btn-primary history-new" href="#/new">New analysis</a>
+      <p class="history-title">Your analyses</p>
+      <ol class="history-list" data-history></ol>
+      <p class="history-empty" data-history-empty hidden>Analyses you run will appear here.</p>
+    </aside>
+    <main class="workspace" id="main" data-view></main>
+  </div>
+</body>
+</html>

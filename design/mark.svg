@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Sequora">
+  <!-- Three aligned sequence rows; the copper segment is a claim drawn from them. -->
+  <rect x="2" y="4" width="20" height="3.2" rx="1.6" fill="#275E60"/>
+  <rect x="2" y="10.4" width="11" height="3.2" rx="1.6" fill="#275E60"/>
+  <rect x="15" y="10.4" width="7" height="3.2" rx="1.6" fill="#B47743"/>
+  <rect x="2" y="16.8" width="16" height="3.2" rx="1.6" fill="#275E60" fill-opacity=".55"/>
+</svg>

@@ -1,0 +1,32 @@
+# Local settings and runtime state
+config.toml
+var/
+__pycache__/
+*.pyc
+.pixi/
+.cache/
+.venv/
+node_modules/
+*.egg-info/
+*.log
+.pixi-env
+sequora/site.toml
+/bin/
+.claude/
+.codex/
+.aws/
+.keys/
+.env
+.env.*
+*.secret
+*.token
+*.key
+
+# Linked databases (multi-terabyte; see scripts/link_data.sh)
+sequora/data
+sequora/mmseqs_databases
+dist/
+
+# Research-agent installation and private deployment files are separate.
+/sequora/
+/deploy/

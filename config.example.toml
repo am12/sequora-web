@@ -1,0 +1,99 @@
+# Sequora web demo settings. Copy to config.toml and edit.
+# This file holds no secrets: keys and tokens are read from the files named below.
+# deploy/config.cloudflare.toml is a filled-in example for the public deployment.
+
+[server]
+host = "127.0.0.1"                    # keep on localhost; publish through Cloudflare Tunnel or a reverse proxy
+port = 8710
+public_url = "http://localhost:8710"  # https://… in production (turns on secure cookies)
+data_dir = "var"                      # database, per-run folders, logs
+trust_proxy = false                   # true behind Cloudflare: visitor IPs come from CF-Connecting-IP
+
+[anthropic]
+# Every model request leaves through the relay on 127.0.0.1:relay_port, which
+# adds the credential below. The agent's processes only ever hold a token that
+# is valid for one analysis. Never publish relay_port.
+upstream_url = "https://api.anthropic.com"
+api_key_file = "~/.keys/anthropic.key"       # sent as x-api-key
+# For Cloudflare AI Gateway with the Anthropic key stored in Cloudflare (BYOK),
+# point upstream_url at the gateway and give its token instead of a key:
+# upstream_url = "https://gateway.ai.cloudflare.com/v1/<ACCOUNT_ID>/<GATEWAY_ID>/anthropic"
+# gateway_token_file = "/etc/sequora/ai-gateway.token"
+relay_port = 8711
+
+[model]
+# The one model behind every analysis. Visitors are not told which it is.
+# Prices are USD per million tokens (Anthropic list prices).
+id = "claude-sonnet-5-5"
+input = 2.00
+output = 10.00
+cache_read = 0.20
+cache_write = 2.50
+max_run_usd = 1.50                # most one analysis may spend
+
+[budget]
+per_user_usd = 5.00               # lifetime spend per verified email; admins can change it per user
+min_balance_to_start_usd = 0.50   # a run needs at least this much left
+daily_global_usd = 100.00         # all users together, per UTC day; 0 turns the cap off
+total_global_usd = 0              # lifetime cap on all spend (set a little under the allocation); 0 = off; never shown publicly
+max_concurrent_runs = 3           # each run starts Claude Code plus six MCP tool servers
+max_queued_runs = 20
+run_timeout_minutes = 15
+max_turns = 30
+
+[auth]
+session_days = 30
+code_minutes = 10
+allowed_email_domains = []       # e.g. ["stanford.edu"]; empty admits any address
+max_new_users_per_day = 100
+admin_emails = []                # can open /admin
+
+[turnstile]
+# Cloudflare Turnstile on the sign-in form. Leave site_key empty to turn it off.
+# The site key is public (it ships in the page); the secret never leaves the
+# server and is read from the file below. The widget for sequora.bio is
+# site_key = "0x4AAAAAAGmq8BAArv7nKvQl"
+site_key = ""
+# secret_key_file = "/etc/sequora/turnstile.secret"
+# Hostnames siteverify may report a token as solved on. Defaults to the
+# hostname in public_url, which is what you want; list more only if the site
+# answers on several names. An https deployment may not list localhost.
+# hostnames = ["sequora.bio"]
+# The widget's action, sent by the form and required to match on the server.
+# action = "signin"
+# The visitor's IP is sent with each check. Behind a proxy that means
+# [server] trust_proxy must be true, or every check fails on the wrong address.
+
+[email]
+provider = "console"             # console (log only, for local use) | smtp | resend
+from = "Sequora <no-reply@example.org>"
+dev_echo_code = false            # true shows the code in the sign-in form; local testing only
+# Cloudflare Email Sending over SMTP:
+# smtp_host = "smtp.mx.cloudflare.net"
+# smtp_port = 465
+# smtp_tls = "implicit"          # implicit (465) | starttls (587) | none
+# smtp_user = "api_token"
+# smtp_password_file = "/etc/sequora/cloudflare-email.token"   # API token with Email Sending: Edit
+# resend_api_key_file = "/etc/sequora/resend.key"
+
+[links]                          # empty links are hidden on the site
+preprint = ""
+code = ""
+contact = "mailto:alanmao@stanford.edu"
+
+[sequora]
+root = "sequora"                 # vendored genex_sdk + genex_mcp, with data/ and mmseqs_databases/ linked in
+site_config = "sequora/site.toml"
+claude_cli = ""                  # empty: `claude` on PATH, else the SDK's bundled CLI
+reasoning_effort = "medium"
+tool_threads = 4                 # MMseqs2/HMMER threads per run
+max_sequence_length = 20000
+max_question_length = 2000
+# Tools withheld from public runs: they read or write arbitrary files, draw
+# plots to disk, or launch cluster-scale compute.
+blocked_tools = [
+  "manipulate_gff", "lifton_liftover", "validate_gene_models", "busco_analysis",
+  "create_expression_heatmap", "create_sequence_logo", "create_go_enrichment_plot",
+  "create_phylogenetic_tree", "create_plot", "generate_report",
+  "openfold_structure", "predict_genomic_tracks",
+]

@@ -1,0 +1,57 @@
+/* Sequora design tokens.
+   Palette from the preprint template (sequora.sty): Accent, Ink, Mist, Copper,
+   with tints computed the way xcolor mixes them with white (Accent!55 etc.).
+   Mirrored in design/tokens.json; see design/README.md for usage. */
+
+@font-face { font-family: "Inter Display"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/InterDisplay-Light.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/InterDisplay-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/InterDisplay-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/InterDisplay-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/InterDisplay-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter Display"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/InterDisplay-Bold.woff2") format("woff2"); }
+
+:root {
+  /* Template colors */
+  --accent: #275e60;         /* Accent: links, rules, primary actions, evidence */
+  --ink: #253238;            /* Ink: text and headings */
+  --mist: #eff5f4;           /* Mist: abstract box, panels, highlighted rows */
+  --copper: #b47743;         /* Copper: claims, strings, the single warm accent */
+
+  /* Tints (xcolor mixes with white) */
+  --accent-strong: #1d4a4c;  /* hover and pressed */
+  --accent-75: #5d8688;
+  --accent-60: #7d9ea0;      /* link separators */
+  --accent-55: #88a6a8;      /* page header rule */
+  --accent-35: #b3c7c7;      /* frames on mist */
+  --accent-10: #e9efef;      /* technical box title bar */
+  --ink-90: #3b464c;
+  --muted: #5e6b70;          /* secondary text (5.4:1 on white) */
+  --faint: #8c979b;          /* tertiary text */
+  --mist-65: #f5f8f8;        /* takeaway body, sidebars */
+  --copper-ink: #8e5a2d;     /* copper text on light grounds */
+  --copper-10: #f6eee6;
+  --line: #dfe7e6;
+  --paper: #ffffff;
+  --danger: #a2433b;
+  --danger-10: #f8eceb;
+
+  /* Type */
+  --font: "Inter Display", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --text-xs: 12.5px;
+  --text-s: 14.5px;
+  --text-m: 16.5px;
+  --text-l: 19px;
+  --text-xl: 23px;
+  --h3: 21px;
+  --h2: clamp(30px, 3.2vw, 40px);
+  --h1: clamp(52px, 7vw, 88px);
+
+  /* Shape */
+  --radius-s: 4px;
+  --radius: 8px;
+  --radius-l: 12px;
+  --shadow: 0 1px 2px rgba(37, 50, 56, .05), 0 12px 32px -16px rgba(37, 50, 56, .16);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --page: 1160px;
+}

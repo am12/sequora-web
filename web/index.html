@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sequora · An evidence-based agent for biological sequence annotation</title>
+  <meta name="description" content="Sequora is an AI agent that annotates DNA, RNA and protein sequences with 75 bioinformatics tools and returns claims bound to the evidence behind them.">
+  <link rel="canonical" href="%PUBLIC_URL%/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="%PUBLIC_URL%/">
+  <meta property="og:title" content="Sequora">
+  <meta property="og:description" content="An evidence-based agent for biological sequence annotation. Try it on your own sequence.">
+  <meta property="og:image" content="%PUBLIC_URL%/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#275e60">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InterDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/site.js?v=20261209-login2"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./" aria-label="Sequora home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="3.2" rx="1.6" fill="#275E60"/><rect x="2" y="10.4" width="11" height="3.2" rx="1.6" fill="#275E60"/><rect x="15" y="10.4" width="7" height="3.2" rx="1.6" fill="#B47743"/><rect x="2" y="16.8" width="16" height="3.2" rx="1.6" fill="#275E60" fill-opacity=".55"/></svg>
+        <span class="brand-name">Sequora</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#results">Results</a>
+        <a href="#cite">Cite</a>
+        <a class="btn btn-primary btn-small" href="#demo" data-workspace-link>Try Sequora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Title -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Research preview</p>
+        <h1>Sequora</h1>
+        <p class="hero-subtitle">An evidence-based agent for biological sequence annotation.</p>
+        <p class="hero-text">Give Sequora a DNA, RNA or protein sequence and a question. A language model works through 75 bioinformatics tools and returns claims, each tied to the alignments, database records and publications that support it, with a confidence score.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo" data-workspace-link>Try Sequora <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" data-link="preprint" hidden>Read the preprint <span aria-hidden="true">↗</span></a>
+          <a class="text-link" data-link="code" hidden>Code on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <figure class="specimen" aria-label="Example output">
+        <div class="specimen-input">
+          <span class="specimen-label">Input · protein · 147 aa</span>
+          <span class="specimen-seq mono">MRSLLILVLCFLPLAALGKVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQ</span>
+        </div>
+        <ol class="specimen-claims">
+          <li class="sclaim">
+            <div class="sclaim-head"><span class="claim-tag">Gene identity</span><span class="sclaim-conf">0.97</span></div>
+            <p>Lysozyme C (<i>LYZ</i>) from <i>Gallus gallus</i>, the full 147-residue precursor.</p>
+            <p class="sclaim-ev"><span class="ev-dot"></span>MMseqs2 · Swiss-Prot <span class="mono">P00698</span> <span class="muted">100% identity, E = 6.7e-99</span></p>
+          </li>
+          <li class="sclaim">
+            <div class="sclaim-head"><span class="claim-tag">Domain</span><span class="sclaim-conf">0.90</span></div>
+            <p>C-type lysozyme domain across residues 19–147, after an 18-residue signal peptide.</p>
+            <p class="sclaim-ev"><span class="ev-dot"></span>UniProt <span class="mono">P00698</span> <span class="muted">domain feature, 19–147</span></p>
+          </li>
+          <li class="sclaim">
+            <div class="sclaim-head"><span class="claim-tag">Motif</span><span class="sclaim-conf">0.93</span></div>
+            <p>Catalytic residues Glu53 and Asp70, the Glu35 and Asp52 of mature-enzyme numbering.</p>
+            <p class="sclaim-ev"><span class="ev-dot"></span>UniProt active sites <span class="mono">E53, D70</span> <span class="muted">AlphaFold pLDDT 98.7</span></p>
+          </li>
+        </ol>
+        <figcaption>Three of six claims from a Sequora run on hen egg-white lysozyme, abridged. The analysis cost $0.19.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Abstract -->
+    <section class="container">
+      <div class="abstract">
+        <p class="eyebrow rule">Abstract</p>
+        <p>Sequora is an automated system for biological sequence annotation: a language model uses 75 bioinformatics tools across six Model Context Protocol servers to produce structured claims linked to alignments, database records and publications. In the reported evaluations, Sequora achieves a mean score of 0.98 across 16 GeneTuring modules and F<sub>max</sub> of 0.62 for Gene Ontology term assignment on CAFA6. We also evaluate three applications. First, a Candida Genome Database curator judges 105 of 111 annotations of previously uncharacterized <i>Candida auris</i> proteins (94.6%) curation-ready; a Gwt1-family assignment identifies a candidate for antifungal follow-up. Second, Sequora screens AI-redesigned proteins of biosecurity concern with an F1 score of 94.8%, exceeding the seven comparator configurations evaluated. Third, Sequora with its critic prioritizes heat-responsive genes in <i>Acropora hyacinthus</i> with an AUROC of 0.826, compared with 0.634 for the same base model given the same tools. These results describe the evaluated datasets; predicted functions and candidate targets require experimental validation.</p>
+        <div class="resource-links" data-resource-links>
+          <a data-link="preprint" hidden>Preprint</a>
+          <a href="#demo">Interactive demo</a>
+          <a data-link="code" hidden>Code</a>
+          <a data-link="contact" hidden>Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section id="overview" class="section container">
+      <div class="section-head">
+        <p class="eyebrow">Overview</p>
+        <h2>One agent, six tool servers, claims you can audit.</h2>
+        <p class="section-lead">Sequora decides which tools to call from the evidence it has gathered so far, widening the search when homology is weak and reconciling tools that disagree. Every conclusion is a typed claim that names its sources, so an annotation can be checked line by line.</p>
+      </div>
+
+      <figure class="paper-figure">
+        <button class="figure-frame" type="button" data-zoom="fig1">
+          <img src="assets/img/fig1-overview-1400.webp" srcset="assets/img/fig1-overview-1400.webp 1400w, assets/img/fig1-overview.webp 2400w" sizes="(max-width: 1100px) 92vw, 960px" width="2400" height="1994" alt="Sequora overview: the agent connects to six MCP servers; claims are bound to evidence and calibrated; an actor–critic loop refines claims; three applied case studies." loading="lazy">
+        </button>
+        <figcaption><b>Figure 1</b><span class="bar"></span><b>Sequora overview.</b> (A) Six Model Context Protocol servers expose tools for protein analysis, genome annotation, literature, variants and regulation, sequence search, and pathways and disease. (B) Each output is a typed claim bound to the evidence that supports it, with a confidence score. The paper evaluates calibration for its tested model; the live demo reports agent scores. (C) An optional critic reviews claims and their provenance. (D) Applied case studies.</figcaption>
+      </figure>
+
+      <div class="principles">
+        <div>
+          <h3>Adaptive tool use</h3>
+          <p>The agent starts from fast local searches against Swiss-Prot and Pfam and escalates to larger databases, structure prediction and the literature only when the evidence calls for it.</p>
+        </div>
+        <div>
+          <h3>Claims bound to evidence</h3>
+          <p>Each claim carries a statement, a type such as function or pathogenicity, and the alignments, accessions and PubMed records behind it.</p>
+        </div>
+        <div>
+          <h3>Confidence with context</h3>
+          <p>The paper evaluates a claim-level calibration method for its tested model. The live demo shows the agent's own confidence scores; these are not calibrated probabilities of correctness.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Results</p>
+          <h2>Benchmarks and case studies</h2>
+        </div>
+
+        <figure class="paper-table">
+          <figcaption><b>Table 1</b><span class="bar"></span><b>Benchmark summary.</b> Scores from the reported GeneTuring and CAFA6 evaluations; each benchmark uses its own metric. Full comparisons are in Figure 2 of the preprint.</figcaption>
+          <table>
+            <thead>
+              <tr><th scope="col">Benchmark</th><th scope="col">Task</th><th scope="col" class="num">Sequora</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GeneTuring</td><td>Genomic knowledge, database lookup and sequence alignment, 16 modules</td><td class="num"><b>0.98</b> <span class="unit">mean score</span></td></tr>
+              <tr><td>CAFA6</td><td>Gene Ontology term assignment</td><td class="num"><b>0.62</b> <span class="unit">F<sub>max</sub></span></td></tr>
+            </tbody>
+          </table>
+          <button class="text-link table-more" type="button" data-zoom="fig2">View Figure 2 <span aria-hidden="true">→</span></button>
+        </figure>
+
+        <div class="cases">
+          <article class="case">
+            <p class="case-kicker">01 / Pathogen annotation</p>
+            <h3>Characterizing <i>Candida auris</i></h3>
+            <p class="case-figure"><span class="case-number">94.6%</span><span class="case-unit">curation-ready</span></p>
+            <p>A Candida Genome Database curator judged 105 of 111 annotations of previously uncharacterized proteins curation-ready, compared with 17.1% for the same model without tools. A Gwt1-family assignment points to a candidate for antifungal follow-up; it does not establish an experimentally validated drug target.</p>
+            <button class="text-link" type="button" data-zoom="fig4">View figure <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="case">
+            <p class="case-kicker">02 / Biosecurity</p>
+            <h3>Screening AI-redesigned proteins</h3>
+            <p class="case-figure"><span class="case-number">94.8%</span><span class="case-unit">F1</span></p>
+            <p>In the evaluated screening dataset, Sequora detects 90.5% of redesigned proteins of concern at 99.2% specificity. It misses none of the 1,720 variants in the study's high-risk structural subset. Its F1 score exceeds all seven evaluated configurations of four screening tools; these measurements do not guarantee detection of every hazardous sequence.</p>
+            <button class="text-link" type="button" data-zoom="fig3">View figure <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="case">
+            <p class="case-kicker">03 / Conservation genomics</p>
+            <h3>Heat response in a reef coral</h3>
+            <p class="case-figure"><span class="case-number">0.826</span><span class="case-unit">AUROC</span></p>
+            <p>With its critic, Sequora ranks heat-responsive genes in <i>Acropora hyacinthus</i> against a withheld heat-stress experiment. The same base model given the same tools reaches 0.634.</p>
+            <button class="text-link" type="button" data-zoom="fig5">View figure <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section id="demo" class="section container demo">
+      <div class="demo-copy">
+        <p class="eyebrow">Interactive demo</p>
+        <h2>Run Sequora on your own sequence.</h2>
+        <p class="section-lead">Paste a sequence, ask a question and follow the agent as it chooses its tools. Results arrive as claims with the evidence behind them.</p>
+        <ul class="demo-points">
+          <li><b><span data-allowance>$5</span> of analysis</b> for each verified email. A typical analysis uses $0.10 to $0.30.</li>
+          <li><b>Every step visible.</b> Follow each tool call as it happens, then read the claims with the evidence behind them.</li>
+          <li><b>Private by default.</b> Your analyses are visible to you and site administrators.</li>
+        </ul>
+      </div>
+      <div class="tech-box demo-card">
+        <div class="tech-title" data-demo-title>Access the workspace</div>
+        <div class="tech-body">
+          <div data-signin></div>
+          <div data-signed-in hidden>
+            <p class="signed-in-as">Signed in as <b data-email></b></p>
+            <p class="form-note"><span data-remaining></span> of your demo balance remaining.</p>
+            <a class="btn btn-primary" href="app">Open the workspace <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cite -->
+    <section id="cite" class="section section-rule container">
+      <div class="cite-block">
+        <div>
+          <p class="eyebrow">Cite this work</p>
+          <p class="authors">Alan Mao, Harrison G. Zhang, Jodi Lew-Smith, Yifan Gao, Justin Sonnenburg, Gavin Sherlock, Nia Walker, James Y. Zou</p>
+          <p class="affiliations muted">Stanford University · Claremont McKenna College</p>
+        </div>
+        <div class="citation">
+          <p data-citation>Mao, A., Zhang, H. G., Lew-Smith, J., Gao, Y., Sonnenburg, J., Sherlock, G., Walker, N. &amp; Zou, J. Y. Sequora: an evidence-based agent for biological sequence annotation. <i>Preprint</i> (2026).</p>
+          <button class="btn btn-secondary btn-small" type="button" data-copy-citation>Copy citation</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="3.2" rx="1.6" fill="#275E60"/><rect x="2" y="10.4" width="11" height="3.2" rx="1.6" fill="#275E60"/><rect x="15" y="10.4" width="7" height="3.2" rx="1.6" fill="#B47743"/><rect x="2" y="16.8" width="16" height="3.2" rx="1.6" fill="#275E60" fill-opacity=".55"/></svg>
+        <span class="brand-name">Sequora</span>
+      </a>
+      <p>Sequora generates computational hypotheses. Check the cited evidence before relying on a claim.</p>
+      <div class="links">
+        <a data-link="preprint" hidden>Preprint</a>
+        <a data-link="code" hidden>GitHub</a>
+        <a data-link="contact" hidden>Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox aria-label="Figure">
+    <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
+    <img alt="" data-lightbox-img>
+    <p class="lightbox-caption" data-lightbox-caption></p>
+  </dialog>
+</body>
+</html>
