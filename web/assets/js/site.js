@@ -1,7 +1,7 @@
 // Landing page: configured links, sign-in card, figure lightbox, citation copy.
-import { getConfig, getMe, money } from './api.js?v=20261209-login2';
+import { getConfig, getMe, money } from './api.js?v=20261209-email3';
 import { $, $$ } from './dom.js';
-import { mountSignIn } from './signin.js?v=20261209-login2';
+import { mountSignIn } from './signin.js?v=20261209-email3';
 
 const FIGURES = {
   fig1: ['assets/img/fig1-overview.webp', 'Figure 1 | Sequora overview. MCP server design, the calibrated claim–evidence framework, actor–critic refinement and the applied case studies.'],

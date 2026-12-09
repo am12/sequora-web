@@ -81,8 +81,8 @@ def create_app(cfg: Config | None = None) -> Starlette:
 
     # ── helpers ──────────────────────────────────────────────────────────
 
-    def error(message: str, status: int = 400) -> JSONResponse:
-        return JSONResponse({"error": message}, status_code=status)
+    def error(message: str, status: int = 400, code: str | None = None) -> JSONResponse:
+        return JSONResponse({"error": message, **({"code": code} if code else {})}, status_code=status)
 
     def client_ip(request: Request) -> str:
         if cfg.trust_proxy:
@@ -150,7 +150,7 @@ def create_app(cfg: Config | None = None) -> Starlette:
         try:
             code = await auth.start(str(data.get("email", "")), client_ip(request), str(data.get("turnstile") or ""))
         except AuthError as exc:
-            return error(str(exc), exc.status)
+            return error(str(exc), exc.status, exc.code)
         return JSONResponse({"ok": True, **({"dev_code": code} if code else {})})
 
     async def auth_verify(request: Request) -> JSONResponse:

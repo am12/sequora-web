@@ -161,6 +161,11 @@ class Store:
                 (email, code_hash, now, now + ttl_s),
             )
 
+    def discard_code(self, email: str, code_hash: str) -> None:
+        """Invalidate only the code whose delivery failed, leaving concurrent requests alone."""
+        with self._tx() as db:
+            db.execute("UPDATE login_codes SET used=1 WHERE email=? AND code_hash=?", (email, code_hash))
+
     def consume_code(self, email: str, code_hash: str, max_attempts: int) -> str:
         """'ok', 'wrong', or 'expired' (no live code, or too many attempts)."""
         now = time.time()

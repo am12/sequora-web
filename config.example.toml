@@ -69,6 +69,9 @@ provider = "console"             # console (log only, for local use) | smtp | re
 from = "Sequora <no-reply@example.org>"
 dev_echo_code = false            # true shows the code in the sign-in form; local testing only
 # Cloudflare Email Sending over SMTP:
+# Public signup requires Workers Paid on the sender's Cloudflare account.
+# Workers Free sends only to pre-verified destination addresses; token scopes
+# do not remove this plan restriction. Keep allowed_email_domains = [] above.
 # smtp_host = "smtp.mx.cloudflare.net"
 # smtp_port = 465
 # smtp_tls = "implicit"          # implicit (465) | starttls (587) | none

@@ -1,8 +1,8 @@
 // Administrator-only usage, query history and aggregate traffic.
-import { api, getMe, money } from './api.js?v=20261209-login2';
+import { api, getMe, money } from './api.js?v=20261209-email3';
 import { $, h } from './dom.js';
 import { relativeTime } from './format.js';
-import { mountSignIn } from './signin.js?v=20261209-login2';
+import { mountSignIn } from './signin.js?v=20261209-email3';
 
 const root = $('[data-admin]');
 const state = { days: 30, userOffset: 0, queryOffset: 0, request: 0 };

@@ -1,8 +1,8 @@
 // Workspace: compose an analysis, follow it live, read its claims.
-import { api, getConfig, getMe, money } from './api.js?v=20261209-login2';
+import { api, getConfig, getMe, money } from './api.js?v=20261209-email3';
 import { $, h } from './dom.js';
 import { SERVERS, describeKind, duration, inspectSequence, linkFor, relativeTime, richText, titleCase } from './format.js';
-import { mountSignIn } from './signin.js?v=20261209-login2';
+import { mountSignIn } from './signin.js?v=20261209-email3';
 
 const state = { cfg: null, me: null, runs: [], stream: null, timer: null, draft: { sequence: '', question: '', title: '' } };
 const view = () => $('[data-view]');

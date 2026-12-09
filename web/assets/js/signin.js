@@ -1,5 +1,5 @@
 // Email sign-in with a one-time code, used on the landing page and in the workspace.
-import { api, getConfig } from './api.js?v=20261209-login2';
+import { api, getConfig } from './api.js?v=20261209-email3';
 import { h } from './dom.js';
 
 // Cloudflare Turnstile, when the deployment configures a site key.

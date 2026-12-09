@@ -139,6 +139,24 @@ async function realCloudflareLoader() {
   } finally { env.close(); }
 }
 
+async function deliveryErrors() {
+  const env = harness(() => ({ status: 403, data: {
+    error: 'This email address cannot receive sign-in codes yet. The site administrator must verify it with the email provider.',
+    code: 'email_recipient_unverified',
+  } }));
+  try {
+    const { api } = await env.load('api.js');
+    await assert.rejects(api('api/auth/start', { method: 'POST', body: { email: 'a@example.org' } }), (err) => {
+      assert.equal(err.status, 403);
+      assert.equal(err.code, 'email_recipient_unverified');
+      assert.match(err.message, /verify it with the email provider/);
+      return true;
+    });
+    env.window.fetch = async () => ({ ok: false, status: 502, json: async () => { throw new SyntaxError('HTML gateway response'); } });
+    await assert.rejects(api('api/auth/start'), /website is temporarily unavailable/);
+  } finally { env.close(); }
+}
+
 function sample() {
   return {
     generated_at: 1800000000, period: { days: 30, queries: 1, querying_users: 1 },
@@ -199,7 +217,7 @@ async function adminAccess() {
 }
 
 (async () => {
-  for (const test of [signInLifecycle, scriptLoadRetry, unavailableScriptApi, adminInteractions, adminAccess, realCloudflareLoader]) {
+  for (const test of [signInLifecycle, scriptLoadRetry, unavailableScriptApi, adminInteractions, adminAccess, deliveryErrors, realCloudflareLoader]) {
     await test(); console.log(`PASS ${test.name}`);
   }
 })().catch((err) => { console.error(err); process.exitCode = 1; });

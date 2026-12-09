@@ -102,6 +102,23 @@ class ApiBase(unittest.TestCase):
         return r.json()["me"]
 
 class ApiTests(ApiBase):
+    def test_failed_email_reports_reason_and_revokes_unsent_code(self):
+        observed = {}
+
+        async def refuse_email(cfg, email, code):
+            observed['code'] = code
+            raise auth_module.AuthError('The recipient must be verified by the email provider.',
+                                        403, 'email_recipient_unverified')
+
+        with patch.object(auth_module, 'send_code', side_effect=refuse_email):
+            response = self.client.post('/api/auth/start', json={'email': 'a@example.org'})
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.json()['code'], 'email_recipient_unverified')
+        self.assertIn('must be verified', response.json()['error'])
+        response = self.client.post('/api/auth/verify', json={'email': 'a@example.org', 'code': observed['code']})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('expired', response.json()['error'])
+
     def test_admin_traffic_counts_only_public_page_gets(self):
         self.assertEqual(self.client.get('/api/admin').status_code, 404)
         self.client.get('/')

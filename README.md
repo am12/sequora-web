@@ -60,6 +60,18 @@ loading errors. It does not call `turnstile.ready()`, which Cloudflare rejects
 for async/defer scripts. Blank secrets cannot silently disable a configured
 widget's server-side verification.
 
+Cloudflare SMTP requires `smtp.mx.cloudflare.net`, port `465`, implicit TLS,
+username `api_token`, and an API token with **Email Sending: Edit** as the
+password. Onboard the sender domain for Email Sending on the same account.
+Public signup requires **Workers Paid**: Workers Free only sends to verified
+destination addresses, regardless of token permissions. Leave
+`allowed_email_domains = []` to accept any email domain. See the official
+[email plan requirements](https://developers.cloudflare.com/email-service/platform/pricing/)
+and [SMTP settings](https://developers.cloudflare.com/email-service/api/send-emails/smtp/).
+
+Delivery failures return a specific message to the sign-in form. Codes that
+the email service rejected are invalidated and cannot open a session.
+
 ## Admin dashboard
 
 Visit `/admin` and sign in with an email listed in `[auth] admin_emails`.

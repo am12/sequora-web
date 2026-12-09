@@ -9,8 +9,12 @@ export async function api(path, { method = 'GET', body } = {}) {
   let data = {};
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok) {
-    const err = new Error(data.error || `Request failed (${res.status}).`);
+    const fallback = res.status >= 500
+      ? 'The website is temporarily unavailable. Please try again shortly.'
+      : `Request failed (${res.status}).`;
+    const err = new Error(data.error || fallback);
     err.status = res.status;
+    err.code = data.code;
     throw err;
   }
   return data;

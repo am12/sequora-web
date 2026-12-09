@@ -28,9 +28,10 @@ EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,}$")
 
 
 class AuthError(Exception):
-    def __init__(self, message: str, status: int = 400):
+    def __init__(self, message: str, status: int = 400, code: str | None = None):
         super().__init__(message)
         self.status = status
+        self.code = code
 
 
 def normalize_email(raw: str) -> str:
@@ -70,7 +71,12 @@ class Auth:
 
         code = f"{secrets.randbelow(1_000_000):06d}"
         await self.store.call(self.store.add_code, email, _code_hash(email, code), self.cfg.code_minutes * 60)
-        await send_code(self.cfg, email, code)
+        try:
+            await send_code(self.cfg, email, code)
+        except Exception:
+            # A code rejected by the mail service must not remain usable.
+            await self.store.call(self.store.discard_code, email, _code_hash(email, code))
+            raise
         return code if self.cfg.dev_echo_code else None
 
     async def verify(self, raw_email: str, code: str) -> str:
@@ -213,6 +219,28 @@ def _send_smtp(cfg: Config, email: str, text: str, html: str) -> None:
             if s.get("smtp_user"):
                 smtp.login(s["smtp_user"], s.get("password", ""))
             smtp.send_message(msg)
+    except smtplib.SMTPRecipientsRefused as exc:
+        log.error("smtp recipient refused: %s", exc)
+        reasons = [message.decode('utf-8', errors='replace') if isinstance(message, bytes) else str(message)
+                   for _, message in exc.recipients.values()]
+        if any('not a verified address' in reason.lower() or
+               'only to verified addresses' in reason.lower() for reason in reasons):
+            raise AuthError(
+                "Sign-in email is restricted by the site's email-service plan. "
+                "Please contact the site administrator.",
+                403, "email_recipient_unverified",
+            ) from exc
+        raise AuthError(
+            "The email provider could not deliver a code to this address. Check your email address "
+            "or contact the site administrator.", 400, "email_recipient_rejected",
+        ) from exc
+    except (smtplib.SMTPAuthenticationError, smtplib.SMTPSenderRefused) as exc:
+        log.error("smtp configuration failed: %s", exc)
+        raise AuthError(
+            "Sign-in email is unavailable because the email service is not configured correctly. "
+            "Please contact the site administrator.", 503, "email_configuration",
+        ) from exc
     except (OSError, smtplib.SMTPException) as exc:
         log.error("smtp failed: %s", exc)
-        raise AuthError("We could not send the code. Please try again shortly.", 502) from exc
+        raise AuthError("Email delivery is temporarily unavailable. Please try again shortly.",
+                        503, "email_unavailable") from exc
