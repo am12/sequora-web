@@ -1,9 +1,10 @@
 """Run Sequora's own agent for one web request, streaming what it does.
 
-``DemoAgent`` is ``genex_sdk.agent.SequenceAnalysisAgent`` (the agent evaluated
-in the paper: same system prompt, tools, claim parser and confidence
-calibration) with three changes for a public deployment:
+``DemoAgent`` inherits ``genex_sdk.agent.SequenceAnalysisAgent`` with
+website-specific configuration:
 
+* it omits the research prompt's "smallest set of tool calls" principle from
+  its own prompt, leaving the research source unchanged;
 * it launches with the demo's tool policy (see policy.py), an isolated Claude
   Code config directory, no user or project settings, a per-run working
   folder, and a one-run token for the model relay instead of a credential;
@@ -24,7 +25,7 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable
 
 from claude_agent_sdk import AssistantMessage, HookMatcher, ResultMessage, StreamEvent, SystemMessage, TextBlock
-from genex_sdk.agent import SequenceAnalysisAgent
+from genex_sdk.agent import SYSTEM_PROMPT, SequenceAnalysisAgent
 
 from .billing import CLI_SHARE, WATCHDOG_SHARE, CostMeter
 from .config import Config, Model
@@ -36,6 +37,13 @@ Emit = Callable[[dict], Awaitable[None]]
 
 DETAIL_CHARS = 4000
 INPUT_CHARS = 300
+
+# This override applies only to DemoAgent. The research prompt and the base
+# agent retain their original instructions; all other evidence rules remain.
+WEB_SYSTEM_PROMPT = "\n".join(
+    line for line in SYSTEM_PROMPT.split("\n")
+    if "smallest set of tool calls" not in line.casefold()
+)
 
 
 class DemoAgent(SequenceAnalysisAgent):
@@ -59,6 +67,7 @@ class DemoAgent(SequenceAnalysisAgent):
             max_turns=cfg.max_turns,
             max_budget_usd=round(hold_usd * CLI_SHARE, 4),
             reasoning_effort=cfg.reasoning_effort or None,
+            system_prompt=WEB_SYSTEM_PROMPT,
             fallback_model="",
         )
 
