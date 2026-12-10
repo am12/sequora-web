@@ -4,6 +4,8 @@ The frontend and Python web server for [sequora.bio](https://sequora.bio):
 sequence-analysis workspace, email sign-in, spending controls, and an
 administrator dashboard for users, submitted queries, and page views.
 
+Companion website for *Sequora: Decoding Biological Sequences Through Agentic Reasoning*.
+
 The research agent (`genex_sdk` and `genex_mcp`), bioinformatics databases,
 production settings, and cluster deployment files are separate dependencies.
 They are not distributed in this website repository.

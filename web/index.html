@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sequora · An evidence-based agent for biological sequence annotation</title>
+  <title>Sequora: Decoding Biological Sequences Through Agentic Reasoning</title>
   <meta name="description" content="Sequora is an AI agent that annotates DNA, RNA and protein sequences with 75 bioinformatics tools and returns claims bound to the evidence behind them.">
   <link rel="canonical" href="%PUBLIC_URL%/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="%PUBLIC_URL%/">
-  <meta property="og:title" content="Sequora">
-  <meta property="og:description" content="An evidence-based agent for biological sequence annotation. Try it on your own sequence.">
+  <meta property="og:title" content="Sequora: Decoding Biological Sequences Through Agentic Reasoning">
+  <meta property="og:description" content="Decoding Biological Sequences Through Agentic Reasoning. Try Sequora on your own sequence.">
   <meta property="og:image" content="%PUBLIC_URL%/assets/img/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/site.css">
-  <script type="module" src="assets/js/site.js?v=20261209-figs2"></script>
+  <script type="module" src="assets/js/site.js?v=20261210-copy"></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Research preview</p>
         <h1>Sequora</h1>
-        <p class="hero-subtitle">An evidence-based agent for biological sequence annotation.</p>
+        <p class="hero-subtitle">Decoding Biological Sequences Through Agentic Reasoning.</p>
         <p class="hero-text">Give Sequora a DNA, RNA or protein sequence and a question. A language model works through 75 bioinformatics tools and returns claims, each tied to the alignments, database records and publications that support it, with a confidence score.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#demo" data-workspace-link>Try Sequora <span class="arrow" aria-hidden="true">→</span></a>
@@ -78,7 +78,7 @@
             <p class="sclaim-ev"><span class="ev-dot"></span>UniProt active sites <span class="mono">E53, D70</span> <span class="muted">AlphaFold pLDDT 98.7</span></p>
           </li>
         </ol>
-        <figcaption>Three of six claims from a Sequora run on hen egg-white lysozyme, abridged. The analysis cost $0.19.</figcaption>
+        <figcaption>Three of six claims from a Sequora run on hen egg-white lysozyme, abridged.</figcaption>
       </figure>
     </section>
 
@@ -108,7 +108,7 @@
         <button class="figure-frame" type="button" data-zoom="fig1">
           <img src="assets/img/fig1-overview-1400.webp?v=c587646" srcset="assets/img/fig1-overview-1400.webp?v=c587646 1400w, assets/img/fig1-overview.webp?v=c587646 2400w" sizes="(max-width: 1100px) 92vw, 960px" width="2400" height="1989" alt="Sequora overview: the agent connects to six MCP servers; claims are bound to evidence and calibrated; an actor–critic loop refines claims; three applied case studies." loading="lazy">
         </button>
-        <figcaption><b>Figure 1</b><span class="bar"></span><b>Sequora overview.</b> (A) Six Model Context Protocol servers expose tools for protein analysis, genome annotation, literature, variants and regulation, sequence search, and pathways and disease. (B) Each output is a typed claim bound to the evidence that supports it, with a confidence score. The paper evaluates calibration for its tested model; the live demo reports agent scores. (C) An optional critic reviews claims and their provenance. (D) Applied case studies.</figcaption>
+        <figcaption><b>Figure 1</b><span class="bar"></span><b>Sequora overview.</b> (A) Six Model Context Protocol servers expose tools for protein analysis, genome annotation, literature, variants and regulation, sequence search, and pathways and disease. (B) Each output is a typed claim bound to the evidence that supports it, with a confidence score. The paper evaluates calibration for its tested model; the live demo reports agent scores. (C) An optional critic reviews claims and their provenance. (D) Case studies in <i>C. auris</i> annotation, biosecurity screening of AI-redesigned proteins, and coral heat-response gene prioritization.</figcaption>
       </figure>
 
       <div class="principles">
@@ -154,21 +154,21 @@
             <p class="case-kicker">01 / Pathogen annotation</p>
             <h3>Characterizing <i>Candida auris</i></h3>
             <p class="case-figure"><span class="case-number">94.6%</span><span class="case-unit">curation-ready</span></p>
-            <p>A Candida Genome Database curator judged 105 of 111 annotations of previously uncharacterized proteins curation-ready, compared with 17.1% for the same model without tools. A Gwt1-family assignment points to a candidate for antifungal follow-up; it does not establish an experimentally validated drug target.</p>
+            <p>A Candida Genome Database curator judged 105 of 111 annotations of previously uncharacterized proteins curation-ready, achieving 5.5 times the rate of the same model without tools. A Gwt1-family assignment highlights a candidate for antifungal follow-up.</p>
             <button class="text-link" type="button" data-zoom="fig3">View figure <span aria-hidden="true">→</span></button>
           </article>
           <article class="case">
             <p class="case-kicker">02 / Biosecurity</p>
             <h3>Screening AI-redesigned proteins</h3>
             <p class="case-figure"><span class="case-number">94.8%</span><span class="case-unit">F1</span></p>
-            <p>In the evaluated screening dataset, Sequora detects 90.5% of redesigned proteins of concern at 99.2% specificity. It misses none of the 1,720 variants in the study's high-risk structural subset. Its F1 score exceeds all seven evaluated configurations of four screening tools; these measurements do not guarantee detection of every hazardous sequence.</p>
+            <p>Sequora detects 90.5% of redesigned proteins of concern at 99.2% specificity in the screening study, identifying all 1,720 variants in its high-risk structural subset. Its 94.8% F1 score leads all seven evaluated configurations of four screening tools.</p>
             <button class="text-link" type="button" data-zoom="fig4">View figure <span aria-hidden="true">→</span></button>
           </article>
           <article class="case">
             <p class="case-kicker">03 / Conservation genomics</p>
             <h3>Heat response in a reef coral</h3>
             <p class="case-figure"><span class="case-number">0.826</span><span class="case-unit">AUROC</span></p>
-            <p>With its critic, Sequora ranks heat-responsive genes in <i>Acropora hyacinthus</i> against a withheld heat-stress experiment. The same base model given the same tools reaches 0.634.</p>
+            <p>Sequora's actor–critic workflow prioritizes heat-responsive genes in <i>Acropora hyacinthus</i> with an AUROC of 0.826, improving on 0.634 for the same base model with the same tools. The rankings are evaluated against an independent heat-stress experiment.</p>
             <button class="text-link" type="button" data-zoom="fig5">View figure <span aria-hidden="true">→</span></button>
           </article>
         </div>
@@ -205,11 +205,11 @@
       <div class="cite-block">
         <div>
           <p class="eyebrow">Cite this work</p>
-          <p class="authors">Alan Mao, Harrison G. Zhang, Jodi Lew-Smith, Yifan Gao, Justin Sonnenburg, Gavin Sherlock, Nia Walker, James Y. Zou</p>
+          <p class="authors">Alan Mao, Harrison Zhang, Jodi Lew-Smith, Yifan Gao, Justin Sonnenburg, Gavin Sherlock, Nia Walker, James Zou</p>
           <p class="affiliations muted">Stanford University · Claremont McKenna College</p>
         </div>
         <div class="citation">
-          <p data-citation>Mao, A., Zhang, H. G., Lew-Smith, J., Gao, Y., Sonnenburg, J., Sherlock, G., Walker, N. &amp; Zou, J. Y. Sequora: an evidence-based agent for biological sequence annotation. <i>Preprint</i> (2026).</p>
+          <p data-citation>Mao, A., Zhang, H. G., Lew-Smith, J., Gao, Y., Sonnenburg, J., Sherlock, G., Walker, N. &amp; Zou, J. Y. Sequora: Decoding Biological Sequences Through Agentic Reasoning. <i>Preprint</i> (2026).</p>
           <button class="btn btn-secondary btn-small" type="button" data-copy-citation>Copy citation</button>
         </div>
       </div>

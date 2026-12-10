@@ -4,7 +4,7 @@ import { $, $$ } from './dom.js';
 import { mountSignIn } from './signin.js?v=20261209-email3';
 
 const FIGURES = {
-  fig1: ['assets/img/fig1-overview.webp?v=c587646', 'Figure 1 | Sequora overview. MCP server design, the calibrated claim–evidence framework, actor–critic refinement and the applied case studies.'],
+  fig1: ['assets/img/fig1-overview.webp?v=c587646', 'Figure 1 | Sequora overview. MCP server design, the calibrated claim–evidence framework, actor–critic refinement, and case studies in C. auris annotation, biosecurity screening of AI-redesigned proteins, and coral heat-response gene prioritization.'],
   fig2: ['assets/img/fig2-benchmarks.webp?v=c587646', 'Figure 2 | Benchmarks. (A) GeneTuring accuracy by module for Sequora, frontier models with and without web search, and published baselines. (B) Gene Ontology Fmax on 118 CAFA6 proteins, against function predictors, language models with and without tools, homology transfer and GO frequency.'],
   fig3: ['assets/img/fig3-c-auris.webp?v=c587646', 'Figure 3 | Expert evaluation of annotations for 111 previously unannotated C. auris proteins, including the Gwt1-family assignment and the curator scores for Sequora and the tool-free baseline.'],
   fig4: ['assets/img/fig4-biosecurity.webp?v=c587646', 'Figure 4 | Biosecurity screening of 3,439 AI-redesigned proteins of concern. Flags and high-risk-region misses for Sequora and four screening tools; the shaded region marks TM-score > 0.5 and ΔpLDDT > −10, where Sequora misses none of 1,720 variants.'],
