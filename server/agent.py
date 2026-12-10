@@ -61,15 +61,22 @@ class DemoAgent(SequenceAnalysisAgent):
         self.stopped_for_budget = False
         self.result_message: ResultMessage | None = None
         self._streaming: tuple[str | None, str | None] = (None, None)  # (message id, model) being streamed
+        effort = cfg.reasoning_effort or None
         super().__init__(
             model=model.id,
             cwd=str(run_dir),
             max_turns=cfg.max_turns,
             max_budget_usd=round(hold_usd * CLI_SHARE, 4),
-            reasoning_effort=cfg.reasoning_effort or None,
+            # Older research-agent versions validate only low/medium/high/max.
+            # Initialize with a supported value, then set the website's actual
+            # effort before building any SDK options or making a model request.
+            reasoning_effort="high" if effort == "xhigh" else effort,
+            enable_thinking=True,
             system_prompt=WEB_SYSTEM_PROMPT,
             fallback_model="",
         )
+        if effort == "xhigh":
+            self.reasoning_effort = effort
 
     # The base class assigns a fresh ToolUsageTracker at the start of every
     # analysis; this property wraps whatever it assigns so tool activity is

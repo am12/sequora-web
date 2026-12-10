@@ -10,7 +10,7 @@ The research agent (`genex_sdk` and `genex_mcp`), bioinformatics databases,
 production settings, and cluster deployment files are separate dependencies.
 They are not distributed in this website repository.
 
-The website defaults to high reasoning effort. Its agent adapter omits the
+The website defaults to xhigh reasoning effort with adaptive thinking. Its agent adapter omits the
 research prompt's "smallest set of tool calls" line for website runs only;
 the research prompt and base agent remain unchanged. Other evidence rules
 and the configured spending limits still apply.
