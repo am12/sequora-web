@@ -1,0 +1,5 @@
+#!/bin/sh
+# The public demo never submits cluster jobs. Tools that would fall back to a
+# Slurm job get this refusal instead and report the step as unavailable.
+echo "sbatch: batch jobs are disabled in the Sequora web demo" >&2
+exit 1
